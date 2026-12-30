@@ -8,11 +8,11 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kartikaslia.vercel.app"),
-  title: "Kartik Aslia — RL Environments & Applied AI Engineer",
+  title: "Kartik Aslia | Scaling AI Training, Safety Evals & Security Engineer",
   description:
-    "Kartik Aslia builds RL environments, agentic evaluation pipelines and production AI platforms — from reward-hacking defenses to systems scaled to 1000+ concurrent users.",
+    "Kartik Aslia builds containerized RL environments, deterministic verifiers, AI safety defenses, and production AI infrastructure scaled to 1,000+ concurrent users.",
   openGraph: {
-    title: "Kartik Aslia — RL Environments & Applied AI Engineer",
+    title: "Kartik Aslia | Scaling AI Training, Safety Evals & Security Engineer",
     description: "Environments where AI agents learn, and the systems that keep them honest.",
     images: ["/images/og.png"],
     type: "website",

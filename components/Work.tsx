@@ -53,7 +53,9 @@ function Card({ p, i }: { p: Project; i: number }) {
           data-art
           className="absolute -inset-[8%] bg-cover bg-center transition-transform duration-[1.6s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
           style={{
-            backgroundImage: `url(${p.image}), radial-gradient(120% 90% at 20% 20%, hsl(${p.hue} / .55), transparent 60%), linear-gradient(160deg, #0b2a20, #04100c)`,
+            backgroundImage: p.image
+              ? `url(${p.image}), radial-gradient(120% 90% at 20% 20%, hsl(${p.hue} / .55), transparent 60%), linear-gradient(160deg, #0b2a20, #04100c)`
+              : `radial-gradient(120% 90% at 20% 20%, hsl(${p.hue} / .55), transparent 60%), radial-gradient(90% 80% at 80% 80%, hsl(${p.hue} / .25), transparent 65%), linear-gradient(160deg, #0b2a20, #04100c)`,
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-transparent" />
@@ -153,10 +155,10 @@ function NextCard() {
       <div className="relative">
         <p className="eyebrow justify-center">Next chapter</p>
         <h3 className="mt-4 font-display text-[2.1rem] leading-[1] sm:text-4xl md:text-6xl">
-          Your hardest problem<br />could be <em className="text-[var(--color-glow)]">card eight.</em>
+          Your hardest problem<br />could be <em className="text-[var(--color-glow)]">the next card.</em>
         </h3>
         <p className="mx-auto mt-5 max-w-md text-mist/65">
-          RL environments, evaluation infrastructure or production AI systems — I'm open to remote roles worldwide.
+          Scaling AI training, RL environments, AI safety, cybersecurity, or production AI systems. Open to remote roles worldwide.
         </p>
       </div>
       <div className="relative flex flex-wrap justify-center gap-3">

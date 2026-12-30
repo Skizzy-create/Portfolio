@@ -172,7 +172,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <span className="hidden whitespace-nowrap font-mono text-xs text-mist/50 lg:block">GGN {time}</span>
-          <a href={`mailto:${profile.email}`} className="hidden whitespace-nowrap rounded-full bg-mist px-4 py-2 text-sm font-medium text-night transition hover:bg-glow sm:block">
+          <a href="#contact" className="hidden whitespace-nowrap rounded-full bg-mist px-4 py-2 text-sm font-medium text-night transition hover:bg-glow sm:block">
             Say hello
           </a>
           <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 md:hidden">

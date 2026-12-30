@@ -60,7 +60,7 @@ export default function Contact() {
       gsap.fromTo(el, { yPercent: 40 * s, xPercent: -4 * s }, { yPercent: 0, xPercent: 0, ease: "none", scrollTrigger: scrub });
     });
     gsap.fromTo(root.querySelector("[data-sun]"), { yPercent: 70, scale: 0.7, opacity: 0.2 }, { yPercent: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: scrub });
-    gsap.fromTo(root.querySelector("[data-ghost]"), { xPercent: 8 }, { xPercent: -18, ease: "none", scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.fromTo(root.querySelector("[data-ghost]"), { xPercent: -2 }, { xPercent: -24, ease: "none", scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true } });
     gsap.fromTo(root.querySelector("[data-copy]"), { yPercent: 12 }, { yPercent: -6, ease: "none", scrollTrigger: { trigger: root, start: "top bottom", end: "bottom bottom", scrub: true } });
     return () => split.revert();
   }, { scope: ref });
@@ -86,7 +86,7 @@ export default function Contact() {
     <section ref={ref} id="contact" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 sm:min-h-[110svh] sm:pt-32 md:pt-44">
       {/* oversized outline word drifting behind everything */}
       <p data-ghost aria-hidden className="pointer-events-none absolute left-0 top-[14%] whitespace-nowrap font-display text-[clamp(8rem,24vw,22rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(232,243,236,0.07)]">
-        say hello · say hello · say hello
+        say hello · say hello · say hello · say hello
       </p>
 
       {/* dawn and ridgeline */}
@@ -113,7 +113,7 @@ export default function Contact() {
           Let&apos;s build what <em className="text-[var(--color-dawn)]">stays&nbsp;up.</em>
         </h2>
         <p data-rise className="mx-auto mt-6 max-w-xl text-base leading-relaxed sm:mt-8 sm:text-lg text-mist/70">
-          RL environments, applied AI, backend infrastructure. If it has to be correct under load, I&apos;d like to hear about it.
+          Scaling AI training, RL environments, AI safety, cybersecurity, and production AI infrastructure. If it has to hold up under load, I&apos;d like to hear about it.
         </p>
 
         <div data-rise className="mt-10 flex flex-col items-center gap-3">

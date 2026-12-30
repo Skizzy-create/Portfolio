@@ -1,62 +1,31 @@
 // Single source of truth for portfolio copy.
-//
-// Sources: resume (D:\RESUME\CURRENT\RESUME_KARTIK_ASLIA_CURRENT.LATEX) wins on
-// conflict; MASTER_PROFILES.md and Technical_Portfolio/*.md fill in architecture.
-//
-// ─── CLAIMS TO CONFIRM BEFORE SHIPPING ────────────────────────────────────────
-// [TP] = appears only in TECHNICAL_PORTFOLIO*.md (not resume, not master profile)
-//   - KarmicDD: 288-page PDF ≈ 75K tokens (detail behind the 93% figure)
-//   - KarmicDD: OCR calls cut ~75% (3–4 OCR runs per entity → 1 shared run)
-//   - KarmicDD: async jobs took request time from 30–90s to <200ms (202 + poll)
-//   - KarmicDD: immutable reports cached cache-first (95%+ hit rate NOT used in copy)
-//   - KarmicDD: per-entity job dedup, stage tracking queued→OCR→upload→analysis
-//   - KarmicDD: PhonePe access check re-verified with provider on every report open
-// [MP] = appears in MASTER_PROFILES.md but not on the resume
-//   - 93% fewer tokens (1M+ → 75K) and 80% lower API cost
-//   - 96 tools / 11 categories, DeepSearch up to 3M tokens/session
-//   - dual-prefix SSE with 3-layer crash recovery (mechanism description is generic)
-//   - CLAR for Word: 28 action types, Entra SSO, worker-thread pipelines, ChangeTracker
-//   - Oracle→GCP: 107 tables, 29–35 schema migrations, 597 CDN assets, Cloud Armor/IAP,
-//     TPM/PCR7 credential hydration, 200+ real-SQL tests across 15 suites
-//   - 100+ agentic tasks (SWE-bench / Terminal-Bench / Harbor / SREGym)
-//   - Reward-hacking hardening: lockfile pinning, unprivileged UID, process-tree reaping,
-//     git-hook neutralization, trusted-side observation (codename "Argus" left out)
-//   - "First engineering hire"
-// [OLD] = only in the previous content.ts
-//   - Dense-LSTM: 99.6% accuracy, −92% compute time; hardest-problem line is framing
-// Framing (inferred, not stated in any source — reword if inaccurate):
-//   - CLAR for Word: worker threads keep the event loop free for other users
-//   - CLAR Workspace: what the crash-recovery layers protect against
-//   - QC gate: package fails the build when a cited query returns nothing
-//   - Byzanite: resume does not say "p50" for 200ms → 50ms; removed "p50"
-// ──────────────────────────────────────────────────────────────────────────────
 
 export const heroOptions = [
   {
     headline: "Environments that can't be gamed. Systems that stay up.",
     subline:
-      "I build RL environments, graders and reward-hacking defenses for agent training — and the production AI platforms, pipelines and cloud infrastructure behind them.",
+      "I build containerized RL environments, deterministic verifiers, and reward-hacking defenses for scaling AI training and safety evaluations, alongside production AI platforms and cybersecurity systems.",
     recommended: true,
   },
   {
-    headline: "I build the tests AI has to pass — and the systems it runs on.",
+    headline: "I build the tests AI has to pass, and the systems it runs on.",
     subline:
-      "Agentic coding environments with calibrated graders on one side; live AI products serving 1000+ concurrent users on the other.",
+      "Agentic coding environments with calibrated graders on one side; live AI products serving 1,000+ concurrent users on the other.",
   },
   {
     headline: "Hard tasks for agents. Hard guarantees for users.",
     subline:
-      "Sandboxed RL worlds, delivery-QC gates and capture farms — plus multi-agent platforms, zero-trust cloud and 50ms APIs in production.",
+      "Sandboxed RL worlds, delivery-QC gates, and capture farms, plus multi-agent platforms, zero-trust cloud, and 50ms APIs in production.",
   },
   {
     headline: "From sandbox to production.",
     subline:
-      "I design the sandboxes agents are trained and evaluated in, and ship the backends, pipelines and infra that real users depend on.",
+      "I design the sandboxes agents are trained and evaluated in, and ship the backends, pipelines, and infra that real users depend on.",
   },
   {
     headline: "Execute, don't trust.",
     subline:
-      "The rule behind my graders that re-run every cited query, and behind the production systems I've migrated, hardened and scaled.",
+      "The rule behind my graders that re-run every cited query, and behind the production systems I've migrated, hardened, and scaled.",
   },
 ] as const;
 
@@ -65,11 +34,11 @@ export const profile = {
   handle: "Skizzy-Create",
   headline: "Environments that can't be gamed. Systems that stay up.",
   subline:
-    "I build RL environments, graders and reward-hacking defenses for agent training — and the production AI platforms, pipelines and cloud infrastructure behind them.",
+    "I build containerized RL environments, deterministic verifiers, and reward-hacking defenses for scaling AI training and safety evaluations, alongside production AI platforms and cybersecurity systems.",
   roles: [
-    "RL Environments Engineer",
-    "Production AI Systems",
-    "Backend & Cloud Infrastructure",
+    "Scaling AI Training & RL Evals",
+    "AI Safety & Cybersecurity",
+    "Production AI & Cloud Infra",
   ],
   location: "Gurugram, India",
   timezone: "Asia/Kolkata",
@@ -83,7 +52,7 @@ export const profile = {
     x: "https://x.com/iamKartikAslia",
   },
   manifesto:
-    "I build agentic coding environments and the QC gates that stop agents from gaming them. Before that, I was the founding engineer on three live AI products: I scaled a compliance platform to 1000+ concurrent users and moved it from Oracle Cloud to GCP on my own. Either way, I care whether it holds up under load, on deadline, with real users.",
+    "I build and red-team agentic coding environments, deterministic verifiers, and secure sandboxes for scaling AI training and safety evaluations. Before that, I was the founding engineer on three live AI products: I scaled a compliance platform to 1,000+ concurrent users and moved it from Oracle Cloud to GCP on my own. Either way, I care whether it holds up under load, on deadline, against someone trying to break it.",
 };
 
 export const nav = [
@@ -137,40 +106,54 @@ export type Chapter = {
 
 export const journey: Chapter[] = [
   {
+    org: "Askable",
+    title: "Technical Contractor, RL Environments & Evals",
+    period: "Nov 2026 — Present",
+    mode: "Contract · Remote",
+    summary:
+      "Building, calibrating, and red-teaming containerized RL environments and secure agent sandboxes for Terminal-Bench 4 and frontier-code benchmarks on behalf of frontier labs.",
+    points: [
+      "Author and calibrate hard real-world coding and systems tasks to a 0/8 to 2/8 pass rate on frontier models, resisting benchmark saturation while remaining cleanly solvable by a verified reference oracle.",
+      "Build reproducible Harbor environments with deterministic verifiers held to oracle 1.0 and no-op 0.0 measurement gates so RL training signals and evaluation scores stay clean.",
+      "Red-team tasks, verifiers, and container setups to uncover reward-hacking paths, grader loopholes, and sandbox isolation gaps; inspect failure trajectories to separate capability limits from verifier defects.",
+      "Run repeated full-suite oracle and no-op checks across varying Docker CPU limits and host load alongside automated CI and lint gates before sign-off.",
+    ],
+  },
+  {
     org: "Bespoke Labs",
-    title: "RL Environments Engineer — Expert",
-    period: "Apr 2026 — Present",
-    mode: "Contractor · Remote",
+    title: "RL Environments Engineer, Expert",
+    period: "Apr 2026 — Nov 2026",
+    mode: "Contract · Remote",
     summary:
       "Turning environment ideas into validated agentic coding tasks at scale, and keeping them honest as volume grows.",
     roles: [
       {
-        title: "Expert Reviewer",
-        org: "AlphaRecon",
-        period: "Aug 2026 — Present",
+        title: "Senior Reviewer",
+        org: "Agentic Eval & Trajectory Review",
+        period: "Aug 2026 — Nov 2026",
         points: [
-          "Review complex agentic coding environments for prompt quality, environment complexity and up-to-date research/planning context, so they teach agents to research, plan and review.",
-          "Gate human- and LLM-produced trajectory annotations for correctness before they enter training and evaluation sets.",
+          "Reviewed complex agentic coding environments for prompt quality, complexity, and up-to-date research/planning context before release.",
+          "Audited agent rollouts and trajectory annotations, maintaining a 50-entry reward-hack ledger and a 112-entry verifier-defect ledger to close shortcuts across tasks.",
         ],
       },
       {
         title: "RL Environments Engineer",
-        org: "Byzanite",
+        org: "RCA Worlds & Capture Infra",
         period: "Jul 2026 — Aug 2026",
         points: [
-          "Built a parallel Docker-in-Docker capture farm solo in 3 days. The whole team adopted it: 50-task batch ~150h → ~4h (≈37×).",
-          "Wrote delivery-QC gates that execute every cited query, mirror-check repos and guard against internal-material leaks: 0 errors / 0 warnings on the client validator.",
-          "Built root-cause-analysis incident worlds on real codebases (Ethereum nonce, Solana watermark, Redis/Postgres cascades, Kafka/JWT, KYC/AML) with graders calibrated to a target pass@1.",
-          "Joined ~2 working days before the deadline and landed the 10-task pilot. Then shipped 36 of the 50-task final delivery (72%) across 214 commits, top of five contributors.",
+          "Built a parallel Docker-in-Docker capture farm solo in 3 days. The whole team adopted it: 50-task batch ~150h → ~4h (≈37×), recovering 19/19 environments without recapture.",
+          "Wrote fail-closed delivery-QC gates executing every cited query, git-mirror checks, and leak guards (0 errors / 0 warnings on client validation).",
+          "Built root-cause-analysis incident worlds on a 145-service simulated exchange (Redis/Postgres cascades, Kafka/JWT, blockchain incidents) with AND-gated LLM judges calibrated to 0.15–0.40 pass@1.",
+          "Joined ~2 working days before deadline, shipped fixes within hours for the 10-task pilot, and delivered 36 of 50 tasks (72%) in the final package.",
         ],
       },
       {
         title: "Pod Lead → Senior Reviewer",
-        org: "Nebula Aurora",
+        org: "Task Authoring & Sandbox Hardening",
         period: "Apr 2026 — Jul 2026",
         points: [
-          "Led Pod 6: authored and QC'd agentic RL tasks against a strict client data contract; onboarded contributors and cleared blockers.",
-          "Promoted to Senior Reviewer. Posted the pod's highest client-accepted delivery count in a ~15–20 day window, against peers with 6+ months.",
+          "Authored 100+ tasks across C, Go, Python, Rust, Java, and TypeScript repos; onboarded contributors and cleared review blockers.",
+          "Hardened agent sandboxes against reward hacking: lockfile pinning, unprivileged-UID execution, process-tree reaping, git-hook neutralization, and trusted-side wire/DB grading.",
         ],
       },
     ],
@@ -178,15 +161,15 @@ export const journey: Chapter[] = [
   {
     org: "Clarigen AI",
     title: "Director of Technology & Product Lead",
-    period: "Feb 2025 — Present",
+    period: "Feb 2024 — Present",
     mode: "Founding engineer",
     summary:
-      "First engineering hire, owning three live AI products end-to-end: architecture, AI, infrastructure and delivery under audit timelines.",
+      "First engineering hire, owning three live AI products end-to-end: architecture, multi-agent systems, cloud infrastructure, and production security under audit timelines.",
     points: [
-      "Scaled a compliance-heavy due-diligence platform to 1000+ concurrent users and cut latency from 200ms to 50ms with caching, async task queues and workers.",
-      "Cut report cost 80% and tokens 93% (1M+ → 75K) with a shared OCR registry and Gemini File API inside a 6-node LangGraph pipeline.",
-      "Migrated 107 SQL tables, document stores, containers and 597 CDN assets from Oracle Cloud to GCP single-handedly.",
-      "Hardened to zero-trust: KMS envelope encryption, CMEK storage, SBOM + vulnerability gating, 200+ real-SQL integration tests.",
+      "Scaled a compliance-heavy due-diligence platform to 1,000+ concurrent users and cut latency from 200ms to 50ms with caching, async task queues, and a 5-worker Node.js thread pool.",
+      "Cut report cost 80% and tokens 93% (1M+ → 75K) with a shared OCR registry and Gemini File API inside a 6-node LangGraph pipeline; built a 96-tool agent workspace with DeepSearchAgent.",
+      "Migrated 107 SQL tables, MongoDB stores, containers, and 597 CDN assets from Oracle Cloud to GCP single-handedly.",
+      "Hardened to zero-trust: KMS envelope encryption, TPM/PCR7 staff credential hydration, CMEK storage, Syft SBOM + Grype Critical-CVE gating, and 321 real-Postgres integration tests.",
     ],
     links: [
       { label: "KarmicDD", href: "https://karmicdd.clarigenai.com/" },
@@ -229,7 +212,7 @@ export const journey: Chapter[] = [
   },
 ];
 
-export type ProjectCategory = "Production" | "RL & Eval" | "Research";
+export type ProjectCategory = "Production" | "RL & Eval" | "Security" | "Research";
 
 export type Project = {
   name: string;
@@ -376,6 +359,77 @@ export const projects: Project[] = [
     hue: "0 80% 66%",
   },
   {
+    name: "SREGym 2.0",
+    kicker: "Open-source benchmark · Live",
+    category: "RL & Eval",
+    role: "Contributor · 15 merged PRs",
+    blurb:
+      "Harder Kubernetes distributed-systems failure worlds and Harbor framework migration for evaluating AI SRE agents as frontier models saturate older benchmarks.",
+    problem:
+      "Frontier coding agents were saturating older SRE tasks and passing complex incidents through unintended shortcuts like replica resets or leaked hints.",
+    approach: [
+      "Built a multi-region split-brain MySQL failover on Kubernetes (KIND + Calico) with async replication, binlog reconciliation, Orchestrator failback, and live-write grading.",
+      "Closed hint and replica-reset shortcuts, dropping frontier model pass@1 from 4/6 to 1/6 across 25+ verifier-hardening PRs.",
+      "Contributed 7 merged public upstream PRs (Harbor migration, k3s failure diagnostics, netns readiness markers, rollout and oracle stabilization) plus 8 merged PRs in SREGym's private held-out suite.",
+    ],
+    architecture: ["Kubernetes KIND", "Calico network", "Split-brain MySQL", "Binlog reconciliation", "Harbor harness", "Live-write oracle"],
+    hardest:
+      "Separating genuine SRE reasoning from shortcut passes. Moving grading to verify every live write and removing hint leakage dropped pass@1 from 4/6 to 1/6.",
+    outcome: ["15 merged PRs (7 public + 8 private)", "4/6 → 1/6 calibrated pass@1", "Harbor migration & oracle hardening"],
+    metrics: ["15 merged PRs", "4/6 → 1/6 pass@1", "Harbor migration"],
+    stack: ["Kubernetes (KIND)", "Calico", "Harbor", "MySQL", "Python", "Docker"],
+    image: "",
+    hue: "190 85% 60%",
+    repo: "https://github.com/SREGym/SREGym/pulls?q=is%3Apr+author%3ASkizzy-create+is%3Amerged",
+  },
+  {
+    name: "Sentinel",
+    kicker: "Cybersecurity · Local-AI Red-Teaming",
+    category: "Security",
+    role: "Creator & architect",
+    blurb:
+      "A zero-egress multi-agent red-teaming swarm powered by local AI models for authorized live-system penetration testing and vulnerability remediation.",
+    problem:
+      "Privacy-sensitive enterprise teams cannot send internal network topologies or exploit traces to third-party LLM APIs, yet still need realistic adversarial testing against multi-step attack chains.",
+    approach: [
+      "Orchestrated specialized local-AI agents running entirely inside the client boundary with zero external model egress.",
+      "Scoped engagements under written authorization so clients opt into full multi-step offensive probing.",
+      "Chained discovered vulnerabilities into concrete proof-of-concept paths, demonstrating full admin and database takeover so engineering teams could patch root causes before misuse.",
+    ],
+    architecture: ["Scoped target", "Local LLM runtime", "Recon & exploit swarm", "Vulnerability chaining", "Takeover trace", "Remediation report"],
+    hardest:
+      "Getting local open-weight models to coordinate multi-step exploit chains reliably without external APIs, while keeping every action strictly within the authorized target scope.",
+    outcome: ["Zero external model egress", "Chained full admin & DB takeover", "Closed critical gaps pre-misuse"],
+    metrics: ["Zero API egress", "Multi-agent swarm", "Live remediation"],
+    stack: ["Local LLMs", "Python", "Multi-agent systems", "Penetration testing", "Security"],
+    image: "",
+    hue: "350 85% 64%",
+  },
+  {
+    name: "skizzy-protocol",
+    kicker: "Agent oversight · Open source",
+    category: "Security",
+    role: "Creator · C# & MCP",
+    blurb:
+      "An in-game JSON-RPC host and stdio MCP control plane letting coding agents inspect and command Kerbal Space Program vessels under human-in-the-loop oversight.",
+    problem:
+      "Giving autonomous coding agents direct command over live simulated systems without guardrails risks runaway actions and zero accountability.",
+    approach: [
+      "Built a JSON-RPC host in C# paired with a stdio Model Context Protocol (MCP) server for structured inspection and control.",
+      "Added explicit human-in-the-loop permission prompts before executing sensitive commands.",
+      "Layered append-only action audit logging and an immediate kill switch alongside SubTrim and upstream CKAN/NetKAN mod ports.",
+    ],
+    architecture: ["Coding agent", "stdio MCP server", "Permission prompt", "JSON-RPC host", "Audit log + kill switch", "Live vessel state"],
+    hardest:
+      "Keeping real-time simulation control responsive while enforcing clean human approval boundaries and deterministic audit trails on every agent command.",
+    outcome: ["Human-in-the-loop MCP control", "Audit log & kill switch", "Shipped SubTrim on CKAN/NetKAN"],
+    metrics: ["MCP control plane", "HITL + kill switch", "CKAN / NetKAN"],
+    stack: ["C#", "MCP", "JSON-RPC", "GitHub Actions", "KSP"],
+    image: "",
+    hue: "280 78% 68%",
+    repo: "https://github.com/Skizzy-create/skizzy-protocol",
+  },
+  {
     name: "Oracle → GCP Migration",
     kicker: "Cloud & security",
     category: "Production",
@@ -385,16 +439,16 @@ export const projects: Project[] = [
     problem:
       "A compliance platform with regulated customer data had to leave Oracle Cloud without data loss, and come out with a security posture auditors would accept.",
     approach: [
-      "Moved 107 SQL tables to Cloud SQL through versioned schema migrations, along with MongoDB stores, OCI containers to Artifact Registry and 597 CDN assets to CMEK buckets.",
+      "Moved 107 SQL tables to Cloud SQL through versioned schema migrations, along with MongoDB stores, OCI containers to Artifact Registry, and 597 CDN assets to CMEK buckets.",
       "KMS envelope encryption and CMEK-backed storage, with staff credentials hydrated through TPM/PCR7 binding.",
-      "Cloud Armor and IAP at the edge; Syft SBOM + Grype vulnerability gating on every image.",
-      "200+ integration tests across 15 suites that run against real SQL, not mocks.",
+      "Cloud Armor and IAP at the edge; Syft SBOM + Grype vulnerability gating blocking deploys on Critical CVEs.",
+      "321 real-Postgres integration tests across the encrypted PostgreSQL 17 architecture (61 migrations, 7 isolated schemas, append-only audit store).",
     ],
     architecture: ["Oracle Cloud", "Schema migrations", "Cloud SQL + CMEK GCS", "KMS envelope encryption", "SBOM / Grype gate", "Cloud Armor + IAP"],
     hardest:
-      "Proving the migrated system behaved like the old one. 200+ integration tests ran against real SQL instead of mocks, so schema drift showed up before cutover.",
-    outcome: ["107 tables + 597 CDN assets migrated", "Zero-trust: KMS + CMEK + IAP", "200+ real-SQL integration tests"],
-    metrics: ["107 tables", "597 CDN assets", "KMS + CMEK"],
+      "Proving the migrated system behaved like the old one. 321 integration tests ran against real Postgres instead of mocks, so schema drift showed up before cutover.",
+    outcome: ["107 tables + 597 CDN assets migrated", "Zero-trust: KMS + CMEK + TPM/PCR7", "321 real-Postgres integration tests"],
+    metrics: ["107 tables", "597 CDN assets", "321 Postgres tests"],
     stack: ["GCP", "Cloud SQL", "Cloud KMS", "Cloud Armor", "IAP", "Syft / Grype"],
     image: "/images/work-gcp.webp",
     hue: "175 70% 50%",
@@ -427,44 +481,61 @@ export const projects: Project[] = [
 
 export const ecosystem = [
   {
-    name: "RL Environments & Eval",
+    name: "RL Training & Safety Evals",
     blurb: "Writing agentic tasks hard enough to matter, and graders strict enough that they can't be gamed.",
-    items: ["Agentic task authoring", "Automated grading", "Reward-hacking defense", "Trajectory review", "pass@1 calibration", "SWE-bench", "Terminal-Bench", "Harbor"],
+    items: ["RL environments", "Deterministic verifiers", "LLM-as-a-Judge", "Reward-hacking defense", "Trajectory review", "pass@1 calibration", "Terminal-Bench 4", "Harbor", "SREGym"],
     image: "/images/eco-rl.webp",
-    proof: "QC gates that execute every cited query took a client package to 0 errors / 0 warnings.",
+    proof: "0/8 to 2/8 frontier calibration, 50 reward-hack & 112 verifier-defect ledgers, and QC gates with 0 client validator errors.",
   },
   {
-    name: "Platform & Infra",
-    blurb: "Isolated, parallel, observable execution, for sandboxes and for production alike.",
-    items: ["Docker-in-Docker", "cgroups & netns", "Sandboxes", "Grafana LGTM", "Parquet / pyarrow", "GCP", "Cloud KMS & CMEK", "AWS"],
+    name: "Security & Cloud Infra",
+    blurb: "Isolated, parallel, zero-trust execution for untrusted agent sandboxes and regulated production alike.",
+    items: ["Agent sandboxing", "Red-teaming", "Docker-in-Docker", "Kubernetes (KIND / Calico)", "cgroups & netns", "Grafana LGTM", "Parquet / pyarrow", "GCP & AWS", "KMS / TPM / Syft / Grype"],
     image: "/images/eco-infra.webp",
-    proof: "A solo-built capture farm cut a 50-task batch from ~150h to ~4h; a solo Oracle → GCP migration moved 107 tables.",
+    proof: "Solo capture farm cut 50-task batches from ~150h to ~4h; solo Oracle → GCP migration moved 107 tables with zero-trust controls.",
   },
   {
-    name: "Applied AI",
-    blurb: "Multi-agent systems with human gates, audit logs and a token budget.",
-    items: ["LangGraph", "LangChain", "LangSmith", "Gemini", "Multi-agent systems", "RAG / Self-RAG", "OCR / document AI"],
+    name: "Applied AI & Agents",
+    blurb: "Multi-agent systems with human gates, audit logs, local LLM runs, and a token budget.",
+    items: ["LangGraph", "LangChain", "LangSmith", "Gemini", "Local LLMs", "MCP", "Multi-agent systems", "RAG / Self-RAG", "OCR / document AI"],
     image: "/images/eco-ai.webp",
-    proof: "A 6-node LangGraph DD pipeline went from 1M+ to 75K tokens per report; a 96-tool workspace runs in production.",
+    proof: "6-node LangGraph DD pipeline went from 1M+ to 75K tokens per report; 96-tool workspace in production; Sentinel local red-team swarm.",
   },
   {
     name: "Backend & Data",
-    blurb: "Async-first TypeScript and Python services on the right store for each job.",
-    items: ["Node.js", "TypeScript", "Python", "PostgreSQL", "Prisma", "MongoDB", "Redis", "SSE & WebSockets"],
+    blurb: "Async-first TypeScript, Python, and C# services on the right store for each job.",
+    items: ["Python", "TypeScript", "Node.js", "C#", "PostgreSQL", "Prisma", "MongoDB", "Redis", "Kafka", "SSE & WebSockets"],
     image: "/images/eco-backend.webp",
-    proof: "Caching, async queues and workers took the platform to 1000+ concurrent users at 50ms.",
+    proof: "Caching, async queues, and a 5-worker thread pool scaled production to 1,000+ concurrent users at 50ms latency.",
+  },
+];
+
+export const publications = [
+  {
+    venue: "IEEE ICAECT 2026",
+    date: "Jan 2026",
+    title: "Algorithmic Chain Encryption (ACE): Enhancing Cryptographic Security through Dynamic Sequential Multi-Algorithm Application",
+    authors: "K. Aslia, N. Kaur, R. Kumar",
+    href: "https://doi.org/10.1109/icaect68478.2026.11425894",
+  },
+  {
+    venue: "ITIDS'2024 Proceedings · UUST",
+    date: "Apr 2025",
+    title: "Understanding the Potential of Open and Closed-Source AI Models: A Comparative Study on Model Development and Distribution",
+    authors: "B. Kaur, K. Aslia, N. Samal · Vol. 2, Ed. 2, pp. 31–37",
+    href: "https://uust.ru/media/documents/digital-publications/2025/038.pdf#page=46",
   },
 ];
 
 export const honors = [
-  { place: "2nd", title: "TON Gurugram Bootcamp", note: "Led the team — 1,500 USDT prize" },
+  { place: "2nd", title: "TON Gurugram Bootcamp", note: "Led the team · 1,500 USDT prize" },
   { place: "AIR 5", title: "IDEATHON 2023", note: "Out of 500+ teams nationwide" },
   { place: "Top 6", title: "Smart India Hackathon", note: "Team lead" },
 ];
 
 export const education = {
   school: "Chandigarh University",
-  degree: "B.E. Computer Science",
+  degree: "B.E. CSE (Hons. Big Data Analytics)",
   period: "2022 — 2026",
   grade: "CGPA 7.98 / 10",
 };

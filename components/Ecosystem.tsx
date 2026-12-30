@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, Heading, sheen } from "./motion";
-import { ecosystem, honors, education } from "@/lib/content";
+import { ecosystem, honors, education, publications } from "@/lib/content";
 import Grove from "./Grove";
 
 const accents = ["#7cf5c8", "#8fd3ff", "#a49bff", "#ffc27a"];
@@ -88,6 +88,26 @@ export default function Ecosystem() {
           <p className="mt-4 font-medium">{education.degree}</p>
           <p className="mt-1 text-sm text-mist/55">{education.school} · {education.grade}</p>
         </div>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:gap-4 md:grid-cols-2">
+        {publications.map((pub) => (
+          <a
+            key={pub.title}
+            href={pub.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-honor
+            className="glass-soft group block rounded-3xl p-5 sm:p-7 transition hover:border-glow/40"
+          >
+            <div className="flex items-center justify-between gap-3 font-mono text-xs tracking-wider text-glow/80 uppercase">
+              <span>{pub.venue}</span>
+              <span className="text-mist/50 transition group-hover:text-glow">{pub.date} ↗</span>
+            </div>
+            <p className="mt-3 font-medium leading-snug text-mist/90 transition group-hover:text-glow">{pub.title}</p>
+            <p className="mt-2 text-sm text-mist/55">{pub.authors}</p>
+          </a>
+        ))}
       </div>
     </section>
   );
